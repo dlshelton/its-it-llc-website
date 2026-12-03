@@ -91,14 +91,6 @@ function initContentProtection() {
         return false;
     });
 
-    // Disable text selection via mouse drag
-    document.addEventListener('selectstart', function(e) {
-        // Allow selection in form inputs and textareas
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        e.preventDefault();
-        return false;
-    });
-
     // Disable copy
     document.addEventListener('copy', function(e) {
         // Allow copy in form inputs and textareas
@@ -119,8 +111,8 @@ function initContentProtection() {
         // Allow normal typing in inputs/textareas
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
-        // Block Ctrl+C, Ctrl+A, Ctrl+U (view source), Ctrl+S (save), Ctrl+P (print)
-        if (e.ctrlKey && ['c','a','u','s','p'].includes(e.key.toLowerCase())) {
+        // Block Ctrl+C, Ctrl+U (view source), Ctrl+S (save), Ctrl+P (print). Ctrl+A (select all) stays allowed.
+        if (e.ctrlKey && ['c','u','s','p'].includes(e.key.toLowerCase())) {
             e.preventDefault();
             return false;
         }

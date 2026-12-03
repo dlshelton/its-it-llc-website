@@ -13,22 +13,6 @@
     padding: 0;
 }
 
-/* Content Protection - disable text selection site-wide */
-body {
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-}
-
-/* Allow selection in form fields */
-input, textarea, select {
-    -webkit-user-select: text;
-    -moz-user-select: text;
-    -ms-user-select: text;
-    user-select: text;
-}
-
 :root {
     /* Brand Colors */
     --color-green: #006341;
