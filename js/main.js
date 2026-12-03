@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', function() {
     loadSVGSprite();
     initMobileMenu();
     initMobileDropdowns();
+    initKeyboardMenus();
+    initPartnersPause();
     initStickyHeader();
     initSmoothScroll();
     initContactForm();
@@ -288,30 +290,94 @@ function initMobileMenu() {
     const navLinks = document.getElementById('navLinks');
 
     if (menuBtn && navLinks) {
+        menuBtn.setAttribute('aria-controls', 'navLinks');
+        menuBtn.setAttribute('aria-expanded', 'false');
+
+        function closeMenu() {
+            navLinks.classList.remove('active');
+            menuBtn.classList.remove('active');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+
         menuBtn.addEventListener('click', function() {
             navLinks.classList.toggle('active');
             menuBtn.classList.toggle('active');
-            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+            var open = navLinks.classList.contains('active');
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            document.body.style.overflow = open ? 'hidden' : '';
         });
 
         // Close menu when clicking outside
         document.addEventListener('click', function(e) {
             if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
-                document.body.style.overflow = '';
+                closeMenu();
             }
         });
 
         // Close menu when pressing Escape
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
-                document.body.style.overflow = '';
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                closeMenu();
+                menuBtn.focus();
             }
         });
     }
+}
+
+/**
+ * Desktop menus: report open/closed to screen readers, close on Escape
+ */
+function initKeyboardMenus() {
+    document.querySelectorAll('.nav-links > li').forEach(function(item) {
+        var link = item.querySelector(':scope > a');
+        var menu = item.querySelector('.mega-menu, .dropdown-menu');
+        if (!link || !menu) return;
+
+        link.setAttribute('aria-haspopup', 'true');
+        link.setAttribute('aria-expanded', 'false');
+
+        function setOpen(open) {
+            link.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        item.addEventListener('mouseenter', function() { setOpen(true); });
+        item.addEventListener('mouseleave', function() {
+            if (!item.contains(document.activeElement)) setOpen(false);
+        });
+        item.addEventListener('focusin', function() {
+            if (!item.classList.contains('menu-dismissed')) setOpen(true);
+        });
+        item.addEventListener('focusout', function(e) {
+            if (!item.contains(e.relatedTarget)) {
+                item.classList.remove('menu-dismissed');
+                setOpen(false);
+            }
+        });
+        item.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && window.innerWidth > 1024) {
+                item.classList.add('menu-dismissed');
+                setOpen(false);
+                link.focus();
+            }
+        });
+    });
+}
+
+/**
+ * Partner logo strip: pause/play button
+ */
+function initPartnersPause() {
+    var btn = document.querySelector('.partners-pause');
+    var carousel = document.querySelector('.partners-carousel');
+    if (!btn || !carousel) return;
+
+    btn.addEventListener('click', function() {
+        var paused = carousel.classList.toggle('is-paused');
+        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        btn.setAttribute('aria-label', paused ? 'Resume partner logo scrolling' : 'Pause partner logo scrolling');
+        btn.querySelector('.partners-pause-text').textContent = paused ? 'Play' : 'Pause';
+    });
 }
 
 /**
@@ -396,14 +462,22 @@ function initSmoothScroll() {
                     const headerHeight = document.getElementById('header')?.offsetHeight || 80;
                     const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
 
+                    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     window.scrollTo({
                         top: targetPosition,
-                        behavior: 'smooth'
+                        behavior: reduceMotion ? 'auto' : 'smooth'
                     });
+
+                    // Move keyboard and screen-reader focus to the target, not just the view
+                    if (!target.hasAttribute('tabindex') && !target.matches('a, button, input, select, textarea')) {
+                        target.setAttribute('tabindex', '-1');
+                    }
+                    target.focus({ preventScroll: true });
 
                     // Close mobile menu if open
                     document.getElementById('navLinks')?.classList.remove('active');
                     document.getElementById('mobileMenuBtn')?.classList.remove('active');
+                    document.getElementById('mobileMenuBtn')?.setAttribute('aria-expanded', 'false');
                     document.body.style.overflow = '';
                 }
             }

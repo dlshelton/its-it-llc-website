@@ -16,13 +16,14 @@
     <meta property="og:site_name" content="IT's IT Solutions">
     <title>IT's IT Solutions | Expert IT Services for Southwest Florida</title>
     <link rel="canonical" href="https://www.itsitllc.com/">
-    <link rel="stylesheet" href="css/styles.css?v=37">
+    <link rel="stylesheet" href="css/styles.css?v=41">
     <link rel="stylesheet" href="css/icons.css?v=6">
     <link rel="icon" type="image/png" href="assets/logos/ItsITLogo9_11_19.png">
     <!-- Formspree handles spam protection -->
     <script nowprocket nitro-exclude type="text/javascript" id="sa-dynamic-optimization" data-uuid="f29bf1a5-4de2-4f9e-bfb5-71be68c7e5cd" src="https://dashboard.searchatlas.com/scripts/dynamic_optimization.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Client Portal Sidebar -->
     <div class="client-portal-overlay" id="clientPortalOverlay"></div>
     <aside class="client-portal-sidebar" id="clientPortalSidebar">
@@ -36,7 +37,7 @@
             </button>
         </div>
         <h3>CLIENT PORTAL</h3>
-        <nav class="client-portal-nav">
+        <nav class="client-portal-nav" aria-label="Client portal">
             <a href="https://itsitllc.ITClientPortal.com/" target="_blank" rel="noopener noreferrer">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -335,7 +336,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <!-- Hero Section -->
         <section class="hero hero-with-image">
             <div class="hero-background">
@@ -372,6 +373,11 @@
             <div class="container">
                 <p class="section-label">Trusted Technology Partners</p>
             </div>
+            <button type="button" class="partners-pause" aria-pressed="false" aria-label="Pause partner logo scrolling">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="icon-pause"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="icon-play"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span class="partners-pause-text">Pause</span>
+            </button>
             <div class="partners-carousel">
                 <div class="partners-track">
                     <!-- First set of logos -->
@@ -387,17 +393,17 @@
                     <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/PNY-logo-BLK.png" alt="PNY"></div>
                     <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/ergotron_logos_for_web_with_eps/PNG/Ergotron_white.png" alt="Ergotron"></div>
                     <!-- Duplicate set for seamless infinite scroll -->
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/LenovoPCP-Authorized.png" alt="Lenovo Partner"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/BitDefenderlogo.png" alt="Bitdefender"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/MPNSlogo.png" alt="Microsoft Partner"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/DarkWebID-Logo.png" alt="Dark Web ID"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/310-x-180-untangle-logo.png" alt="Untangle"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/unifi.jpg" alt="UniFi"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/Green-Cloud-Services-Provider-Logo.png" alt="Green Cloud"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/idagent.png" alt="ID Agent"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/samsung_chanel.png" alt="Samsung"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/PNY-logo-BLK.png" alt="PNY"></div>
-                    <div class="partner-logo"><img loading="lazy" decoding="async" src="assets/PartnerLogos/ergotron_logos_for_web_with_eps/PNG/Ergotron_white.png" alt="Ergotron"></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/LenovoPCP-Authorized.png" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/BitDefenderlogo.png" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/MPNSlogo.png" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/DarkWebID-Logo.png" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/310-x-180-untangle-logo.png" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/unifi.jpg" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/Green-Cloud-Services-Provider-Logo.png" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/idagent.png" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/samsung_chanel.png" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/PNY-logo-BLK.png" alt=""></div>
+                    <div class="partner-logo" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/PartnerLogos/ergotron_logos_for_web_with_eps/PNG/Ergotron_white.png" alt=""></div>
                 </div>
             </div>
         </section>
@@ -601,6 +607,7 @@
                         <div class="contact-item contact-map">
                             <div class="map-container">
                                 <iframe
+                                    title="Map showing IT's IT LLC office at 2503 Del Prado Blvd S, Suite 405, Cape Coral, FL"
                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3573.5!2d-81.9494!3d26.6062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88db41c45ef4b4f9%3A0x8c01d5c0fca!2s2503+Del+Prado+Blvd+S+%23405%2C+Cape+Coral%2C+FL+33904!5e0!3m2!1sen!2sus!4v1707100000000"
                                     width="100%"
                                     height="150"
@@ -805,6 +812,6 @@
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=41"></script>
 </body>
 </html>

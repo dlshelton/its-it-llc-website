@@ -22,7 +22,7 @@ function nav(prefix) {
             </button>
         </div>
         <h3>CLIENT PORTAL</h3>
-        <nav class="client-portal-nav">
+        <nav class="client-portal-nav" aria-label="Client portal">
             <a href="https://itsitllc.ITClientPortal.com/" target="_blank" rel="noopener noreferrer">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                 Client Account Access
@@ -300,15 +300,16 @@ function generatePostHtml(post) {
     <meta name="twitter:image" content="${ogImage}">
     <title>${post.title} | IT's IT Solutions</title>
     <link rel="canonical" href="https://www.itsitllc.com/blog/${post.slug}.html">
-    <link rel="stylesheet" href="${p}css/styles.css?v=39">
+    <link rel="stylesheet" href="${p}css/styles.css?v=41">
     <link rel="stylesheet" href="${p}css/icons.css?v=6">
     <link rel="icon" type="image/png" href="${p}assets/logos/ItsITLogo9_11_19.png">
     <script nowprocket nitro-exclude type="text/javascript" id="sa-dynamic-optimization" data-uuid="f29bf1a5-4de2-4f9e-bfb5-71be68c7e5cd" src="https://dashboard.searchatlas.com/scripts/dynamic_optimization.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 ${nav(p)}
 
-    <main>
+    <main id="main-content" tabindex="-1">
     <section class="page-header">
         <div class="container">
             <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -383,7 +384,7 @@ ${downloadModal(post)}
 
 ${footer(p)}
 
-    <script src="${p}js/main.js"></script>
+    <script src="${p}js/main.js?v=41"></script>
 </body>
 </html>`;
 }
@@ -432,15 +433,16 @@ function generateIndexHtml(posts) {
     <meta property="og:site_name" content="IT's IT Solutions">
     <title>Blog | IT's IT Solutions</title>
     <link rel="canonical" href="https://www.itsitllc.com/blog.html">
-    <link rel="stylesheet" href="css/styles.css?v=39">
+    <link rel="stylesheet" href="css/styles.css?v=41">
     <link rel="stylesheet" href="css/icons.css?v=6">
     <link rel="icon" type="image/png" href="assets/logos/ItsITLogo9_11_19.png">
     <script nowprocket nitro-exclude type="text/javascript" id="sa-dynamic-optimization" data-uuid="f29bf1a5-4de2-4f9e-bfb5-71be68c7e5cd" src="https://dashboard.searchatlas.com/scripts/dynamic_optimization.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 ${nav(p)}
 
-    <main>
+    <main id="main-content" tabindex="-1">
     <section class="page-header">
         <div class="container">
             <h1>IT's IT Blog</h1>
@@ -459,7 +461,7 @@ ${cards}
 
 ${footer(p)}
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=41"></script>
 </body>
 </html>`;
 }
