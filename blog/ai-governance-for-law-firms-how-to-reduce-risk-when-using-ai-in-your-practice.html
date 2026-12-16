@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.searchatlas.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.searchatlas.com https://formspree.io; font-src 'self'; frame-ancestors 'none';">
+    <meta name="description" content="Learn how law firms can use AI while protecting confidential client information. This guide covers how to approve AI tools, manage access to client files, verif">
+    <meta name="author" content="Dennis Shelton">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AI Governance for Law Firms: How to Reduce Risk When Using AI in Your Practice">
+    <meta property="og:description" content="Learn how law firms can use AI while protecting confidential client information. This guide covers how to approve AI tools, manage access to client files, verif">
+    <meta property="og:image" content="https://www.itsitllc.com/assets/Photos/blog/ai-governance-for-law-firms.webp">
+    <meta property="og:url" content="https://www.itsitllc.com/blog/ai-governance-for-law-firms-how-to-reduce-risk-when-using-ai-in-your-practice.html">
+    <meta property="og:site_name" content="IT's IT Solutions">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:author" content="Dennis Shelton">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Governance for Law Firms: How to Reduce Risk When Using AI in Your Practice">
+    <meta name="twitter:description" content="Learn how law firms can use AI while protecting confidential client information. This guide covers how to approve AI tools, manage access to client files, verif">
+    <meta name="twitter:image" content="https://www.itsitllc.com/assets/Photos/blog/ai-governance-for-law-firms.webp">
+    <title>AI Governance for Law Firms: How to Reduce Risk When Using AI in Your Practice | IT's IT Solutions</title>
+    <link rel="canonical" href="https://www.itsitllc.com/blog/ai-governance-for-law-firms-how-to-reduce-risk-when-using-ai-in-your-practice.html">
+    <link rel="stylesheet" href="../css/styles.css?v=42">
+    <link rel="stylesheet" href="../css/icons.css?v=6">
+    <link rel="icon" type="image/png" href="../assets/logos/ItsITLogo9_11_19.png">
+    <script nowprocket nitro-exclude type="text/javascript" id="sa-dynamic-optimization" data-uuid="f29bf1a5-4de2-4f9e-bfb5-71be68c7e5cd" src="https://dashboard.searchatlas.com/scripts/dynamic_optimization.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="client-portal-overlay" id="clientPortalOverlay"></div>
+    <aside class="client-portal-sidebar" id="clientPortalSidebar">
+        <div class="client-portal-header">
+            <img src="../assets/logos/ItsITLogo9_11_19.png" alt="IT's IT Solutions">
+            <button class="client-portal-close" id="clientPortalClose" aria-label="Close client portal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <h3>CLIENT PORTAL</h3>
+        <nav class="client-portal-nav" aria-label="Client portal">
+            <a href="https://itsitllc.ITClientPortal.com/" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                Client Account Access
+            </a>
+            <a href="https://helpit.screenconnect.com/" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                Remote Help
+            </a>
+            <a href="https://itsitllc.connectboosterportal.com/" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                Pay Invoice
+            </a>
+            <a href="https://store.itsitllc.com/" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                Store
+            </a>
+            <a href="https://phones.itsitllc.com/login" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                Phone Web Portal
+            </a>
+            <a href="https://app.inkyphishfence.com/user-settings/summary" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                Spam Filter
+            </a>
+            <a href="https://itsitllc.itglue.com/" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                IT Glue
+            </a>
+        </nav>
+    </aside>
+
+    <button class="client-portal-toggle" id="clientPortalToggle" aria-label="Open client portal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Client Portal</span>
+    </button>
+
+    <header id="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../assets/logos/ItsITLogo9_11_19.png" alt="IT's IT Solutions">
+                </a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li>
+                    <a href="../services.html">Services <span class="dropdown-icon">▼</span></a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-grid">
+                            <a href="../service-managed-it.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-shield"></use></svg></div><div class="content"><h4>Managed IT Services</h4><p>Complete IT management and monitoring 24/7/365</p></div></a>
+                            <a href="../service-cybersecurity.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-lock"></use></svg></div><div class="content"><h4>Cybersecurity</h4><p>Protect your business from threats and breaches</p></div></a>
+                            <a href="../service-network-engineering.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-network"></use></svg></div><div class="content"><h4>Network Engineering</h4><p>Design and maintain your business networks</p></div></a>
+                            <a href="../service-help-desk.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-headset"></use></svg></div><div class="content"><h4>Help Desk &amp; Remote Support</h4><p>Fast, responsive IT troubleshooting</p></div></a>
+                            <a href="../service-disaster-recovery.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-cloud-backup"></use></svg></div><div class="content"><h4>Disaster Recovery &amp; Backups</h4><p>Keep your data safe and recoverable</p></div></a>
+                            <a href="../service-it-consulting.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-lightbulb"></use></svg></div><div class="content"><h4>IT Consulting</h4><p>Strategic technology guidance for growth</p></div></a>
+                            <a href="../service-cio-cto.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-executive"></use></svg></div><div class="content"><h4>On-Demand CIO/CTO</h4><p>Executive-level IT leadership on demand</p></div></a>
+                            <a href="../service-telecommunications.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-phone"></use></svg></div><div class="content"><h4>Telecommunications</h4><p>Phone systems and communication solutions</p></div></a>
+                            <a href="../service-ai-consulting.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-ai-consulting"></use></svg></div><div class="content"><h4>AI Consulting &amp; Strategy</h4><p>AI readiness assessments and roadmaps</p></div></a>
+                            <a href="../service-managed-ai.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-managed-ai"></use></svg></div><div class="content"><h4>Managed AI Services</h4><p>AI deployment, training, and optimization</p></div></a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="../industries.html">Industries <span class="dropdown-icon">▼</span></a>
+                    <div class="mega-menu">
+                        <div class="mega-menu-grid industries-grid">
+                            <a href="../industry-healthcare.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-healthcare"></use></svg></div><div class="content"><h4>Healthcare &amp; Medical</h4></div></a>
+                            <a href="../industry-legal.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-legal"></use></svg></div><div class="content"><h4>Legal &amp; Law Firms</h4></div></a>
+                            <a href="../industry-financial.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-financial"></use></svg></div><div class="content"><h4>Financial Services</h4></div></a>
+                            <a href="../industry-manufacturing.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-manufacturing"></use></svg></div><div class="content"><h4>Manufacturing</h4></div></a>
+                            <a href="../industry-construction.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-construction"></use></svg></div><div class="content"><h4>Construction</h4></div></a>
+                            <a href="../industry-nonprofit.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-nonprofit"></use></svg></div><div class="content"><h4>Non-Profit</h4></div></a>
+                            <a href="../industry-retail.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-retail"></use></svg></div><div class="content"><h4>Retail &amp; Hospitality</h4></div></a>
+                            <a href="../industry-realestate.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-realestate"></use></svg></div><div class="content"><h4>Real Estate</h4></div></a>
+                            <a href="../industry-professional.html" class="mega-menu-item"><div class="mega-menu-icon"><svg><use href="../assets/icons/icons.svg#icon-professional"></use></svg></div><div class="content"><h4>Professional Services</h4></div></a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a href="../about.html">About <span class="dropdown-icon">▼</span></a>
+                    <div class="dropdown-menu">
+                        <a href="../about.html#our-story">Our Story</a>
+                        <a href="../about.html#mission-vision">Mission &amp; Vision</a>
+                        <a href="../about.html#team">Our Team</a>
+                        <a href="../about.html#partners">Partners</a>
+                        <a href="../terms.html">Terms of Service</a>
+                    </div>
+                </li>
+                <li><a href="../blog.html">Blog</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="tel:239-935-9891" class="nav-phone">
+                    <span class="nav-phone-icon"><svg><use href="../assets/icons/icons.svg#icon-phone"></use></svg></span>
+                    <span>239-935-9891</span>
+                </a>
+                <a href="../contact.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+    <section class="page-header">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="../blog.html">Blog</a>
+                <span class="breadcrumb-separator">/</span>
+                <span>AI Governance for Law Firms: How to Redu...</span>
+            </nav>
+            <h1>AI Governance for Law Firms: How to Reduce Risk When Using AI in Your Practice</h1>
+            <div class="blog-meta">
+                <span class="blog-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path></svg>
+                    Dennis Shelton
+                </span>
+                <span class="blog-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    December 16, 2026
+                </span>
+                <span class="blog-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    5 min read
+                </span>
+                <span class="blog-category-tag">Technology</span>
+            </div>
+        </div>
+    </section>
+
+    <article class="blog-article">
+        <div class="container">
+            <div class="blog-content">
+
+                <div class="blog-hero-image">
+                    <img src="../assets/Photos/blog/ai-governance-for-law-firms.webp" alt="" fetchpriority="high" decoding="async">
+                </div>
+
+                <p>A paralegal is preparing for a meeting and wants to turn a long email thread into a one-page timeline. An AI tool could do it in seconds. But before anyone pastes the thread, can your team answer three questions? </p>
+<ul>
+<li>Which tool is approved for this task? </li>
+<li>Can it receive client information? </li>
+<li>Who checks the timeline against the record before anyone relies on it?</li>
+</ul>
+<p>That’s where AI governance becomes practical. It gives attorneys and staff clear rules for which tools they can use, what they can share, who reviews the output, and what to do when something goes wrong. For law firms in Cape Coral and across Southwest Florida, a good place to start is with the tools and workflows your team already uses.</p>
+<h2>1. Approve specific tools for specific tasks</h2>
+<p>Start by asking attorneys, paralegals, and administrative staff where AI already shows up in their work. Include browser tools, transcription apps, and AI features built into email, document, or practice management software. Ask what people use them for and what information they enter.</p>
+<p>Then publish a short list of approved tools, account types, and permitted uses. For example, your firm might allow an approved tool to draft a generic internal checklist using fictional information. Summarizing a client interview or analyzing discovery would require its own review and approval. Give staff one person to ask when a task falls outside the list.</p>
+<h2>2. Decide what client information can go into each tool</h2>
+<p>Review the terms and settings for the specific plan your firm would use. Find out whether the provider retains prompts and files, uses them for model training, or shares them with other parties. Check who can access stored information, what deletion options are available, and what connected apps can read.</p>
+<p>Florida Bar Ethics Opinion 24-1 advises lawyers to examine how generative AI tools handle client information, including retention, sharing, and self-learning. It recommends obtaining the affected client’s informed consent before using a third-party generative AI tool if that use would disclose confidential information. Have the attorney responsible for ethics review assess the firm’s proposed uses under applicable rules, client agreements, and matter-specific requirements. <a href="https://www.floridabar.org/etopinions/opinion-24-1/">The Florida Bar Ethics Opinion 24-1</a></p>
+<p>Give staff a clear default. If they’re unsure whether a tool is approved for a particular client or matter, pause and ask before entering the information. A document can still reveal whom it concerns through dates, addresses, or distinctive facts after names have been removed.</p>
+<h2>3. Assign a lawyer to verify AI-assisted legal work</h2>
+<p>A summary can sound right and still omit the one email that changes the timeline. A case citation can look convincing and still lead to the wrong holding. Give every AI-assisted legal work product a named reviewer and make time for that review before anyone relies on it.</p>
+<p>For case research, the reviewing attorney should pull the original authorities and verify that they support the propositions cited. For a factual timeline, compare material dates, quotes, and assertions with the underlying record. Florida Bar Ethics Opinion 24-1 emphasizes that lawyers remain responsible for their work product and must verify the accuracy and sufficiency of AI-generated research. <a href="https://www.floridabar.org/etopinions/opinion-24-1/">The Florida Bar Ethics Opinion 24-1</a></p>
+<h2>4. Make the policy easy to follow during a busy week</h2>
+<p>Give people access through firm-managed accounts where available and limit connected file access to what each role needs. Include AI access in onboarding and offboarding. Review permissions before enabling an assistant that can search across shared files or mailboxes.</p>
+<p>Use short training examples drawn from the work people actually do. Can a receptionist turn on automatic meeting notes for an intake call? Can a paralegal upload a transcript for summarization? Can an attorney use AI to draft a client update? Staff should know where to find the answer and who can approve a new use. Assign someone to revisit the policy when the firm adds a tool or the vendor changes how it handles data.</p>
+<h2>5. Give staff a clear way to report mistakes</h2>
+<p>If a staff member realizes they uploaded a client document to an unapproved tool, they should know whom to call right away. Ask them to report the tool and account used, what information was involved, and when it happened. Your firm’s designated attorney and IT contact can coordinate containment and assess next steps. Build in a reporting path for errors found in work that has already been sent to a client or filed with a court.</p>
+<h2>How It’s IT Solutions can help</h2>
+<p>It’s IT Solutions can help your firm inventory the AI tools already in use, review account settings and access controls, and turn your firm’s policy into steps staff can follow. Start with one workflow your team wants to improve and review what data it uses, who needs access, and how the finished work will be checked. <a href="https://www.itsitllc.com/service-ai-consulting.html">AI Consulting</a> · <a href="https://www.itsitllc.com/service-managed-ai.html">Managed AI</a></p>
+<p><strong>Request a free technology analysis with It’s IT Solutions.</strong> We’ll talk through where AI is already showing up in your practice and which changes to prioritize first. <a href="https://www.itsitllc.com/industry-legal.html">IT support for law firms</a></p>
+
+
+
+
+                <aside class="blog-author-card" aria-label="About the author">
+                    <div class="blog-author-photo">
+                        <img src="../assets/Photos/staffphontos/dennis-blog-author.webp" alt="Dennis Shelton, Owner of IT's IT Solutions" width="480" height="544" loading="lazy" decoding="async">
+                    </div>
+                    <div class="blog-author-body">
+                        <p class="blog-author-eyebrow">Your Local Technology Partner</p>
+                        <p class="blog-author-name">Dennis Shelton</p>
+                        <p class="blog-author-title">Owner | IT's IT Solutions</p>
+                        <p class="blog-author-tagline">Practical guidance for smarter, more secure business technology.</p>
+                        <div class="blog-author-actions">
+                            <a href="tel:+12399359891" class="blog-author-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                Call our team
+                            </a>
+                            <a href="mailto:GetStarted@ItsITLLC.com?subject=Question%20about%3A%20AI%20Governance%20for%20Law%20Firms%3A%20How%20to%20Reduce%20Risk%20When%20Using%20AI%20in%20Your%20Practice" class="blog-author-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg>
+                                Email our team
+                            </a>
+                            <a href="https://outlook.office.com/book/DennisLSheltonJRITsITLLC@itsitllc.onmicrosoft.com/s/lXet7rXd30CNtkkvJQq7xQ2?ismsaljsauthenabled" target="_blank" rel="noopener noreferrer" class="blog-author-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                Book a consultation
+                            </a>
+                        </div>
+                        <p class="blog-author-contact">
+                            <a href="tel:+12399359891">239-935-9891</a><span aria-hidden="true"> | </span><a href="mailto:GetStarted@ItsITLLC.com">GetStarted@ItsITLLC.com</a><span aria-hidden="true"> | </span><a href="../index.html">itsitllc.com</a>
+                        </p>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </article>
+    </main>
+
+
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column footer-brand">
+                    <img src="../assets/logos/ItsITLogo9_11_19.png" alt="IT's IT Solutions" class="footer-logo">
+                    <p>Your Dedicated IT Department. Proactive. Predictable. Built for Growth.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/ItsITLLC" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-icon"><svg><use href="../assets/icons/icons.svg#icon-facebook"></use></svg></a>
+                        <a href="https://www.linkedin.com/company/it's-it-llc/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon"><svg><use href="../assets/icons/icons.svg#icon-linkedin"></use></svg></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="../service-managed-it.html">Managed IT</a></li>
+                        <li><a href="../service-cybersecurity.html">Cybersecurity</a></li>
+                        <li><a href="../service-network-engineering.html">Network Engineering</a></li>
+                        <li><a href="../service-ai-consulting.html">AI Consulting</a></li>
+                        <li><a href="../service-managed-ai.html">Managed AI</a></li>
+                        <li><a href="../services.html">All Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Industries</h4>
+                    <ul class="footer-links">
+                        <li><a href="../industry-healthcare.html">Healthcare</a></li>
+                        <li><a href="../industry-legal.html">Legal</a></li>
+                        <li><a href="../industry-financial.html">Financial Services</a></li>
+                        <li><a href="../industry-manufacturing.html">Manufacturing</a></li>
+                        <li><a href="../industries.html">All Industries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:239-935-9891">239-935-9891</a></li>
+                        <li><a href="mailto:GetStarted@ItsITLLC.com">GetStarted@ItsITLLC.com</a></li>
+                        <li>2503 Del Prado Blvd S<br>Suite 405<br>Cape Coral, FL 33904</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 IT's IT LLC. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="../privacy.html">Privacy Policy</a>
+                    <a href="../terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js?v=42"></script>
+</body>
+</html>
