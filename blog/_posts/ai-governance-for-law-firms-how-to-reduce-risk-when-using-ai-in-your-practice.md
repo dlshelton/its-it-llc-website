@@ -9,6 +9,7 @@ description: Learn how law firms can use AI while protecting confidential client
   It also explains how an IT partner can help put your firm’s AI policy into
   practice.
 read_time: 5 min read
+featured_image: /assets/Photos/blog/ai-governance-for-law-firms.png
 categories:
   - Technology
 ---
